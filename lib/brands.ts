@@ -3,7 +3,6 @@ export type BrandSlug =
   | "blonde-8"
   | "bord-de-leau"
   | "rrd"
-  | "la-bruket"
   | "philippe-model"
   | "ibeliv"
   | "bella-dahl"
@@ -15,19 +14,21 @@ export type BrandSlug =
   | "jerome-dreyfuss"
   | "masons"
   | "seven"
-  | "majestic-filatures"
   | "newtone"
-  | "absolut-cachemere"
   | "bella-jones"
+  | "bellepiece"
   | "laid-back"
   | "momoni"
   | "lou-andrea"
+  | "margaux-lonnberg"
   | "claris-virot"
   | "soeur"
   | "ct-plage"
+  | "dragon-diffusion"
   | "toral"
   | "bowery"
   | "la-nouvelle"
+  | "laurence-bras"
   | "autry"
   | "inoui-editions"
   | "knit-ted"
@@ -54,7 +55,6 @@ export const BRAND_IMAGES: Record<BrandSlug, string> = {
   "blonde-8": brandAsset("blonde-8", "hero"),
   "bord-de-leau": brandAsset("bord-de-leau", "hero"),
   rrd: brandAsset("rrd", "hero"),
-  "la-bruket": brandAsset("la-bruket", "hero"),
   "philippe-model": brandAsset("philippe-model", "hero"),
   ibeliv: brandAsset("ibeliv", "hero"),
   "bella-dahl": brandAsset("bella-dahl", "hero"),
@@ -66,19 +66,21 @@ export const BRAND_IMAGES: Record<BrandSlug, string> = {
   "jerome-dreyfuss": brandAsset("jerome-dreyfuss", "hero"),
   masons: brandAsset("masons", "hero"),
   seven: brandAsset("seven", "hero"),
-  "majestic-filatures": brandAsset("majestic-filatures", "hero"),
   newtone: brandAsset("newtone", "hero"),
-  "absolut-cachemere": brandAsset("absolut-cachemere", "hero"),
   "bella-jones": brandAsset("bella-jones", "hero"),
+  bellepiece: brandAsset("bellepiece", "hero"),
   "laid-back": brandAsset("laid-back", "hero"),
   momoni: brandAsset("momoni", "hero"),
   "lou-andrea": brandAsset("lou-andrea", "hero"),
+  "margaux-lonnberg": brandAsset("margaux-lonnberg", "hero"),
   "claris-virot": brandAsset("claris-virot", "hero"),
   soeur: brandAsset("soeur", "hero"),
   "ct-plage": brandAsset("ct-plage", "hero"),
+  "dragon-diffusion": brandAsset("dragon-diffusion", "hero"),
   toral: brandAsset("toral", "hero"),
   bowery: brandAsset("bowery", "hero"),
   "la-nouvelle": brandAsset("la-nouvelle", "hero"),
+  "laurence-bras": brandAsset("laurence-bras", "hero"),
   autry: brandAsset("autry", "hero"),
   "inoui-editions": brandAsset("inoui-editions", "hero"),
   "knit-ted": brandAsset("knit-ted", "hero"),
@@ -121,18 +123,6 @@ export const LONG_DESCRIPTIONS: Record<BrandSlug, BrandLongDescription> = {
       "Chez Honoris Cosa, RRD représente cet équilibre entre performance et élégance décontractée — des pièces techniques aux coupes soignées qui se portent aussi bien en bord de mer qu'en ville, dans la plus pure tradition italienne.",
     ],
     images: [brandAsset("rrd", "aesthetic-1"), brandAsset("rrd", "aesthetic-2")],
-  },
-
-  "la-bruket": {
-    paragraphs: [
-      "L:A BRUKET puise son essence dans la nature sauvage de la côte ouest suédoise. Soleil, vent, roche, eau salée : les éléments qui sculptent les paysages de Varberg inspirent chaque formule, dans un dialogue permanent entre la mer et l'épiderme.",
-      "Fondée dans cette station thermale bicentenaire, la marque hérite d'un savoir-faire ancestral en soins marins qu'elle réinterprète avec un état d'esprit contemporain. Tous les ingrédients sont naturels et biologiques, sélectionnés sans compromis sur la pureté. Les produits ne sont pas des solutions éphémères : ils s'intègrent dans une routine quotidienne pensée pour nourrir et préserver la peau sur le long terme.",
-      "Honoris Cosa a sélectionné L:A BRUKET pour offrir une parenthèse de soin nordique — des rituels complets pour le corps, le visage et les cheveux, présentés dans des flacons au design épuré qui trouvent naturellement leur place dans une salle de bain d'exception.",
-    ],
-    images: [
-      brandAsset("la-bruket", "aesthetic-1"),
-      brandAsset("la-bruket", "aesthetic-2"),
-    ],
   },
 
   "philippe-model": {
@@ -267,18 +257,6 @@ export const LONG_DESCRIPTIONS: Record<BrandSlug, BrandLongDescription> = {
     ],
   },
 
-  "majestic-filatures": {
-    paragraphs: [
-      "En 1989, Franck Ellia et Roland Chelly ont une idée révolutionnaire : faire du t-shirt une pièce de luxe. Depuis leurs ateliers parisiens, ils vont consacrer plus de 30 ans à perfectionner ce basique, en lui conférant le traitement habituellement réservé aux grandes maisons de couture.",
-      "Chaque t-shirt est élaboré comme un vêtement sur mesure : stylistes, modélistes, maîtres tailleurs et couturières travaillent à la main sur des prototypes en matières exclusivement européennes. La maison est pionnière dans le développement de fils nobles — coton pima, soie, cachemire — et a récemment lancé une gamme en éco-cachemire produit en Italie.",
-      "Chez Honoris Cosa, Majestic Filatures est la signature du luxe invisible — ces pièces que l'on porte contre la peau avec une confiance absolue dans leur qualité, leur douceur et leur capacité à traverser les années sans jamais dater.",
-    ],
-    images: [
-      brandAsset("majestic-filatures", "aesthetic-1"),
-      brandAsset("majestic-filatures", "aesthetic-2"),
-    ],
-  },
-
   newtone: {
     paragraphs: [
       "Newtone est une marque française qui célèbre les femmes libres et affirmées. Ancrée dans un esprit rock teinté de bohème, elle propose des collections où les matières nobles, les imprimés audacieux et les coupes généreuses cohabitent avec naturel — pour une garde-robe de caractère, loin des diktats de la mode éphémère.",
@@ -288,18 +266,6 @@ export const LONG_DESCRIPTIONS: Record<BrandSlug, BrandLongDescription> = {
     images: [
       brandAsset("newtone", "aesthetic-1"),
       brandAsset("newtone", "aesthetic-2"),
-    ],
-  },
-
-  "absolut-cachemere": {
-    paragraphs: [
-      "Absolut Cashmere réinvente le cachemire pour la femme d'aujourd'hui. Refusant les codes figés du luxe traditionnel, la marque propose des silhouettes modernes, des coloris travaillés avec soin et un cachemire mongol d'exception — sélectionné pour sa douceur incomparable et sa résistance dans le temps.",
-      "Chaque pièce est tissée à partir de fibres de première qualité, selon des processus de fabrication rigoureux qui garantissent une tenue parfaite saison après saison. Les coupes sont épurées, les volumes maîtrisés : ni ostentatoires, ni banales. Absolut Cashmere incarne le luxe sobre, celui que l'on garde pour toujours.",
-      "En boutique chez Honoris Cosa, Absolut Cashmere est une invitation à investir dans l'essentiel — un pull, un cardigan, une écharpe portés avec la certitude d'une qualité irréprochable et d'un style intemporel.",
-    ],
-    images: [
-      brandAsset("absolut-cachemere", "aesthetic-1"),
-      brandAsset("absolut-cachemere", "aesthetic-2"),
     ],
   },
 
@@ -530,6 +496,54 @@ export const LONG_DESCRIPTIONS: Record<BrandSlug, BrandLongDescription> = {
       brandAsset("bord-de-leau", "aesthetic-2"),
     ],
   },
+
+  bellepiece: {
+    paragraphs: [
+      "Bellepièce est une marque parisienne de prêt-à-porter féminin. Son idée tient en une pièce : la bonne, celle qui ne ment pas. Des vêtements dessinés à Paris, efficaces et singuliers, où la simplicité reste maîtresse — de la couleur à la coupe, de la silhouette à l'attitude.",
+      "La marque s'affranchit des tendances. Elle voit le vêtement comme une enveloppe : assez structurée pour avoir du caractère, assez libre pour laisser à chacune la place d'être elle-même. Qualité, intemporalité, et la vie de tous les jours comme seul décor.",
+      "Chez Honoris Cosa, Bellepièce trouve naturellement sa place. Des pièces honnêtes et élégantes, pensées pour le quotidien, que l'on enfile sans se déguiser.",
+    ],
+    images: [
+      brandAsset("bellepiece", "aesthetic-1"),
+      brandAsset("bellepiece", "aesthetic-2"),
+    ],
+  },
+
+  "dragon-diffusion": {
+    paragraphs: [
+      "Fondée en 1985 par Craig Wright, Dragon Diffusion tresse le cuir comme on tresse un panier. La marque transpose au cuir des savoir-faire de vannerie observés à travers le monde — des îles du Pacifique jusqu'aux paniers européens — pour en faire des sacs reconnaissables au premier regard.",
+      "Chaque pièce est tissée à la main en Inde, à partir de lanières de cuir teintées avec des colorants végétaux. Avec le temps, le sac se patine et s'assouplit : c'est la vie de l'objet. Les modèles iconiques, comme le Santa Croce ou le Nantucket, traversent les années sans se démoder.",
+      "Chez Honoris Cosa, Dragon Diffusion est le sac que l'on garde. Un accessoire artisanal, souple et intemporel, qui accompagne le quotidien et se bonifie en étant porté.",
+    ],
+    images: [
+      brandAsset("dragon-diffusion", "aesthetic-1"),
+      brandAsset("dragon-diffusion", "aesthetic-2"),
+    ],
+  },
+
+  "laurence-bras": {
+    paragraphs: [
+      "Laurence Bras crée, depuis 2015, une mode simple, élégante et actuelle. Déjà à l'origine de Madame à Paris, la créatrice imagine un vestiaire qui accompagne la femme du matin au soir : des matières qui font du bien, une féminité assumée, et le refus de courir après la tendance.",
+      "Entre Paris et l'Inde, ses collections mêlent chemises, robes, pantalons et accessoires. L'esprit est bohème chic sans folklore : des coupes faciles, des étoffes choisies, et une légèreté qui reste chic à n'importe quelle heure.",
+      "En boutique chez Honoris Cosa, Laurence Bras est le vestiaire que l'on porte vraiment. Des pièces intemporelles, féminines et confortables, pensées pour rester dans le dressing bien au-delà d'une saison.",
+    ],
+    images: [
+      brandAsset("laurence-bras", "aesthetic-1"),
+      brandAsset("laurence-bras", "aesthetic-2"),
+    ],
+  },
+
+  "margaux-lonnberg": {
+    paragraphs: [
+      "Depuis 2012, Margaux Lonnberg construit à Paris un vestiaire féminin inspiré du vestiaire masculin. Née d'une ligne de t-shirts, la marque s'adresse aux femmes de caractère : une élégance nette, une allure urbaine, des matières et des volumes choisis pour durer plutôt que pour suivre la saison.",
+      "Le propos n'a pas changé : confort, liberté, et des pièces pensées pour traverser les rues, les jours et les nuits. Manteaux, pantalons, chemises et basiques sont travaillés avec une simplicité exigeante — un style androgyne qui s'enfile, sans jouer un rôle.",
+      "Chez Honoris Cosa, Margaux Lonnberg habille celles qui veulent une allure précise sans rigidité. Des pièces fabriquées à Paris, faciles à porter du matin au soir, et qui tiennent leur place plusieurs années.",
+    ],
+    images: [
+      brandAsset("margaux-lonnberg", "aesthetic-1"),
+      brandAsset("margaux-lonnberg", "aesthetic-2"),
+    ],
+  },
 };
 
 /** Libellés affichés dans la grille « Nos marques ». */
@@ -538,7 +552,6 @@ export const BRAND_LABELS: Record<BrandSlug, string> = {
   "blonde-8": "Blonde n°8",
   "bord-de-leau": "Bord de l'Eau",
   rrd: "RRD",
-  "la-bruket": "L:A BRUKET",
   "philippe-model": "Philippe Model",
   ibeliv: "IBELIV",
   "bella-dahl": "Bella Dahl",
@@ -550,19 +563,21 @@ export const BRAND_LABELS: Record<BrandSlug, string> = {
   "jerome-dreyfuss": "Jérôme Dreyfuss",
   masons: "Mason's",
   seven: "Seven",
-  "majestic-filatures": "Majestic Filatures",
   newtone: "Newtone",
-  "absolut-cachemere": "Absolut Cashmere",
   "bella-jones": "Bella Jones",
+  bellepiece: "Bellepièce",
   "laid-back": "Laid Back",
   momoni: "Momoni",
   "lou-andrea": "Lou Andrea",
+  "margaux-lonnberg": "Margaux Lonnberg",
   "claris-virot": "Claris Virot",
   soeur: "Sœur",
   "ct-plage": "CT Plage",
+  "dragon-diffusion": "Dragon Diffusion",
   toral: "Toral",
   bowery: "Bowery",
   "la-nouvelle": "La Nouvelle",
+  "laurence-bras": "Laurence Bras",
   autry: "Autry",
   "inoui-editions": "Inouï Éditions",
   "knit-ted": "Knit-ted",
@@ -576,15 +591,16 @@ export const BRAND_LABELS: Record<BrandSlug, string> = {
 /** Ordre d'affichage dans la grille — alphabétique par label. */
 export const BRAND_ORDER: BrandSlug[] = [
   "5-octobre",
-  "absolut-cachemere",
   "autry",
   "bella-dahl",
   "bella-jones",
+  "bellepiece",
   "blonde-8",
   "bord-de-leau",
   "bowery",
   "claris-virot",
   "ct-plage",
+  "dragon-diffusion",
   "essentiel-antwerp",
   "faliero-sarti",
   "forte-forte",
@@ -592,12 +608,12 @@ export const BRAND_ORDER: BrandSlug[] = [
   "inoui-editions",
   "jerome-dreyfuss",
   "knit-ted",
-  "la-bruket",
   "la-nouvelle",
   "laid-back",
+  "laurence-bras",
   "les-petits-foulards",
   "lou-andrea",
-  "majestic-filatures",
+  "margaux-lonnberg",
   "masons",
   "momoni",
   "mon-dada",

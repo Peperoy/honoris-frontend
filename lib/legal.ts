@@ -57,4 +57,9 @@ export const SUBPROCESSORS = [
     role: "Affichage du flux Instagram intégré au site",
     location: "États-Unis",
   },
+  {
+    name: "Resend",
+    role: "Envoi des messages du formulaire de contact",
+    location: "États-Unis",
+  },
 ] as const;

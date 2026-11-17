@@ -51,16 +51,54 @@ const ROWS = [
   },
 ];
 
+type ContactResponse = {
+  result: boolean;
+  error?: string;
+};
+
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [consentChecked, setConsentChecked] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!consentChecked) return;
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-  }
+    if (!consentChecked || isSending) return;
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    setIsSending(true);
+    setError("");
+
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullname: String(data.get("fullname") ?? ""),
+        email: String(data.get("email") ?? ""),
+        subject: String(data.get("subject") ?? ""),
+        message: String(data.get("message") ?? ""),
+      }),
+    })
+      .then((response) => response.json())
+      .then((data: ContactResponse) => {
+        if (data.result) {
+          form.reset();
+          setConsentChecked(false);
+          setSubmitted(true);
+          setTimeout(() => setSubmitted(false), 4000);
+        } else {
+          setError(data.error ?? "Envoi impossible.");
+        }
+        setIsSending(false);
+      })
+      .catch(() => {
+        setError("Serveur injoignable.");
+        setIsSending(false);
+      });
+  };
 
   return (
     <section
@@ -254,13 +292,19 @@ export default function ContactSection() {
               </span>
             </label>
 
+            {error ? (
+              <p className="relative text-sm text-red-800" role="alert">
+                {error}
+              </p>
+            ) : null}
+
             <div className="relative flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[10px] uppercase tracking-[0.3em] text-secondary">
                 Réponse sous 24h
               </p>
               <button
                 type="submit"
-                disabled={!consentChecked}
+                disabled={!consentChecked || isSending}
                 className="inline-flex items-center gap-2 rounded-full bg-encre px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] text-lin transition-colors hover:bg-or hover:text-encre disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -283,7 +327,7 @@ export default function ContactSection() {
                       exit={{ opacity: 0, y: -6 }}
                       className="inline-flex items-center gap-2"
                     >
-                      Envoyer
+                      {isSending ? "Envoi…" : "Envoyer"}
                       <ArrowUpRight className="size-4" aria-hidden />
                     </motion.span>
                   )}

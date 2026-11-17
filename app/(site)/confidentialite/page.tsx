@@ -122,7 +122,7 @@ export default function ConfidentialitePage() {
           title: "Transferts hors Union européenne",
           content: (
             <p>
-              Certains sous-traitants (Vercel, Google, Behold) sont situés aux
+              Certains sous-traitants (Vercel, Google, Behold, Resend) sont situés aux
               États-Unis. Les transferts sont encadrés par des garanties
               appropriées (clauses contractuelles types de la Commission
               européenne ou mécanismes équivalents proposés par ces prestataires).

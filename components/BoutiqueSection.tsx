@@ -85,18 +85,10 @@ export default function BoutiqueSection() {
                 aria-hidden
                 className="absolute inset-0 bg-gradient-to-t from-encre via-encre/30 to-transparent"
               />
-              <div className="absolute inset-x-0 bottom-0 z-[1] flex items-end justify-between gap-6 p-6 md:p-10">
-                <div className="flex flex-col gap-3">
-                  <h3 className="font-[family-name:var(--font-headline)] text-3xl italic text-lin md:text-5xl">
-                    L'univers prêt-à-porter
-                  </h3>
-                </div>
-                <span
-                  aria-hidden
-                  className="hidden size-12 items-center justify-center rounded-full border border-lin/30 text-lin transition-all duration-500 group-hover:border-or group-hover:bg-or group-hover:text-encre md:flex"
-                >
-                  <ArrowUpRight className="size-5" />
-                </span>
+              <div className="absolute inset-x-0 bottom-0 z-[1] p-6 md:p-10">
+                <h3 className="font-[family-name:var(--font-headline)] text-3xl italic text-lin md:text-5xl">
+                  L'univers prêt-à-porter
+                </h3>
               </div>
               <div className="absolute left-6 top-6 flex items-center gap-2 text-[10px] uppercase tracking-[0.4em] text-lin/60 md:left-10 md:top-10">
                 <span className="size-1.5 animate-pulse rounded-full bg-or" />
@@ -125,21 +117,13 @@ export default function BoutiqueSection() {
                   aria-hidden
                   className="absolute inset-0 bg-gradient-to-t from-encre/90 via-encre/30 to-transparent opacity-90"
                 />
-                <div className="absolute inset-x-0 bottom-0 z-[1] flex items-end justify-between gap-3 p-6">
-                  <div className="flex flex-col gap-2">
-                    <span className="text-[10px] font-medium uppercase tracking-[0.4em] text-or/85">
-                      {c.eyebrow}
-                    </span>
-                    <h3 className="font-[family-name:var(--font-headline)] text-2xl italic text-lin md:text-3xl">
-                      {c.label}
-                    </h3>
-                  </div>
-                  <span
-                    aria-hidden
-                    className="flex size-9 items-center justify-center rounded-full border border-lin/30 text-lin transition-all duration-500 group-hover:border-or group-hover:bg-or group-hover:text-encre"
-                  >
-                    <ArrowUpRight className="size-4" />
+                <div className="absolute inset-x-0 bottom-0 z-[1] p-6">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.4em] text-or/85">
+                    {c.eyebrow}
                   </span>
+                  <h3 className="font-[family-name:var(--font-headline)] text-2xl italic text-lin md:text-3xl">
+                    {c.label}
+                  </h3>
                 </div>
               </div>
             </motion.div>

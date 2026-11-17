@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ImageIcon, X, ArrowUpRight } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import {
   BRAND_IMAGES,
   BRAND_LABELS,
@@ -37,6 +37,7 @@ function GallerySlot({
             src={src}
             alt=""
             fill
+            quality={90}
             className={modalStyles.aestheticImg}
             sizes="(min-width: 768px) 18vw, 42vw"
             priority={priority}
@@ -105,6 +106,7 @@ function BrandModalContent({
                   src={heroSrc}
                   alt=""
                   fill
+                  quality={90}
                   className={modalStyles.featuredImg}
                   sizes="(min-width: 768px) 28vw, 88vw"
                   priority
@@ -146,6 +148,7 @@ function BrandCard({
           src={BRAND_IMAGES[slug]}
           alt={BRAND_LABELS[slug]}
           fill
+          quality={90}
           sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
           className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         />
@@ -184,12 +187,10 @@ export default function MarquesSection() {
   const openModal = useCallback((slug: BrandSlug) => {
     setSelectedSlug(slug);
     setOpen(true);
-    document.body.style.overflow = "hidden";
   }, []);
 
   const closeModal = useCallback(() => {
     setOpen(false);
-    document.body.style.overflow = "";
   }, []);
 
   const handleDiscover = useCallback(() => {
@@ -202,18 +203,90 @@ export default function MarquesSection() {
   }, [closeModal]);
 
   useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeModal]);
+  }, [open, closeModal]);
 
-  useEffect(() => {
-    return () => {
-      document.body.style.overflow = "";
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const html = document.documentElement;
+    const { body } = document;
+    const scrollY = window.scrollY;
+    const scrollbarGap = window.innerWidth - html.clientWidth;
+
+    const previous = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
+      bodyPaddingRight: body.style.paddingRight,
     };
-  }, []);
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    if (scrollbarGap > 0) {
+      body.style.paddingRight = `${scrollbarGap}px`;
+    }
+
+    const scrollSelector = `.${CSS.escape(modalStyles.modalScroll)}`;
+
+    const onWheel = (e: WheelEvent) => {
+      const root =
+        e.target instanceof Element ? e.target.closest(scrollSelector) : null;
+      if (!(root instanceof HTMLElement)) {
+        e.preventDefault();
+        return;
+      }
+      const canScroll = root.scrollHeight > root.clientHeight + 1;
+      if (!canScroll) {
+        e.preventDefault();
+        return;
+      }
+      const goingUp = e.deltaY < 0;
+      const atTop = root.scrollTop <= 0;
+      const atBottom =
+        root.scrollTop + root.clientHeight >= root.scrollHeight - 1;
+      if ((goingUp && atTop) || (!goingUp && atBottom)) {
+        e.preventDefault();
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const root =
+        e.target instanceof Element ? e.target.closest(scrollSelector) : null;
+      if (!(root instanceof HTMLElement)) e.preventDefault();
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchmove", onTouchMove);
+      html.style.overflow = previous.htmlOverflow;
+      body.style.overflow = previous.bodyOverflow;
+      body.style.position = previous.bodyPosition;
+      body.style.top = previous.bodyTop;
+      body.style.left = previous.bodyLeft;
+      body.style.right = previous.bodyRight;
+      body.style.width = previous.bodyWidth;
+      body.style.paddingRight = previous.bodyPaddingRight;
+      window.scrollTo(0, scrollY);
+    };
+  }, [open]);
 
   return (
     <>
