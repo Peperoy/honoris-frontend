@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Jost } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
+import { SITE_URL } from "@/lib/legal";
 import "./globals.css";
 
 const dmSerif = DM_Serif_Display({
@@ -21,28 +22,40 @@ const jost = Jost({
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
+const description =
+  "Honoris Cosa, boutique multimarques à Valenciennes. Vêtements, accessoires et marques de qualité, choisis avec attention, au 44 avenue d'Amsterdam.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "HONORISCOSA. | Boutique de Luxe Valenciennes",
     template: "%s | HONORISCOSA.",
   },
-  description:
-    "Honoriscosa — boutique multimarques à Valenciennes. Vêtements, accessoires et marques de qualité, choisis avec attention.",
+  description,
   ...(googleSiteVerification
     ? { verification: { google: googleSiteVerification } }
     : {}),
   openGraph: {
     title: "HONORISCOSA. | Boutique de Luxe Valenciennes",
-    description:
-      "Honoriscosa — boutique multimarques à Valenciennes. Vêtements, accessoires et marques de qualité, choisis avec attention.",
+    description,
+    url: SITE_URL,
+    siteName: "Honoris Cosa",
     locale: "fr_FR",
     type: "website",
+    images: [
+      {
+        url: "/about.jpg",
+        width: 1440,
+        height: 1800,
+        alt: "Honoris Cosa, boutique à Valenciennes",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "HONORISCOSA. | Boutique de Luxe Valenciennes",
-    description:
-      "Honoriscosa — boutique multimarques à Valenciennes. Vêtements, accessoires et marques de qualité.",
+    description,
+    images: ["/about.jpg"],
   },
 };
 

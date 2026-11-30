@@ -36,6 +36,9 @@ export default function HeroSection() {
       className="relative min-h-dvh overflow-hidden bg-encre"
       aria-label="Accueil"
     >
+      <h1 className="sr-only">
+        Honoris Cosa, boutique de luxe à Valenciennes
+      </h1>
       <motion.div
         className="absolute inset-0 z-0 will-change-transform"
         initial={{ opacity: 0 }}

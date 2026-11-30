@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Mentions légales",
   description:
     "Mentions légales du site Honoris Cosa — éditeur, hébergeur et informations juridiques.",
+  alternates: { canonical: LEGAL_PAGES.mentionsLegales },
   robots: { index: true, follow: true },
 };
 

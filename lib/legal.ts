@@ -13,8 +13,7 @@ export const COMPANY = {
   tradeName: "Honoris Cosa",
   legalName: "HO.CO.VA.",
   legalForm: "SARL unipersonnelle",
-  /** À compléter depuis le Kbis — placeholder visible jusqu'à validation. */
-  shareCapital: "[Capital social à compléter]",
+  shareCapital: "20 000 €",
   siren: "415 397 025",
   siretBoutique: "415 397 025 00057",
   siretSiege: "415 397 025 00040",

@@ -4,8 +4,8 @@ import { COMPANY, DATA_RETENTION, LEGAL_PAGES } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Politique cookies",
-  description:
-    "Politique cookies et gestion des traceurs — Honoris Cosa.",
+  description: "Politique cookies et gestion des traceurs — Honoris Cosa.",
+  alternates: { canonical: LEGAL_PAGES.cookies },
   robots: { index: true, follow: true },
 };
 

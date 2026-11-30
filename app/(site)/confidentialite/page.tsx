@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Politique de confidentialité",
   description:
     "Politique de confidentialité et protection des données personnelles — Honoris Cosa.",
+  alternates: { canonical: LEGAL_PAGES.confidentialite },
   robots: { index: true, follow: true },
 };
 

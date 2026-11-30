@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 
@@ -103,10 +103,20 @@ export default function SiteHeader() {
 
   const closeMenu = useCallback(() => setOpen(false), []);
 
+  useEffect(() => {
+    if (!open) return;
+    const { body } = document;
+    const previousOverflow = body.style.overflow;
+    body.style.overflow = "hidden";
+    return () => {
+      body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   return (
     <>
       <motion.nav
-        className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-white/5 bg-[color-mix(in_srgb,var(--color-encre)_95%,transparent)] px-4 py-5 backdrop-blur-xl supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--color-encre)_88%,transparent)] md:px-16"
+        className="fixed inset-x-0 top-0 z-50 flex h-[var(--header-h)] items-center justify-between border-b border-white/5 bg-[color-mix(in_srgb,var(--color-encre)_95%,transparent)] px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--color-encre)_88%,transparent)] md:px-16"
         aria-label="Navigation principale"
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -186,7 +196,7 @@ export default function SiteHeader() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 flex flex-col items-center gap-8 overflow-y-auto border-b border-white/[0.08] bg-[color-mix(in_srgb,var(--color-encre)_98%,transparent)] px-8 py-10 backdrop-blur-md lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center gap-8 overflow-y-auto bg-encre px-8 pt-[calc(var(--header-h)+2.5rem)] pb-10 lg:hidden"
             role="dialog"
             aria-modal="true"
             initial={{ opacity: 0, y: -12 }}
