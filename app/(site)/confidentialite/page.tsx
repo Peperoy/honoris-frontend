@@ -4,15 +4,28 @@ import {
   COMPANY,
   DATA_RETENTION,
   LEGAL_PAGES,
+  SITE_URL,
   SUBPROCESSORS,
 } from "@/lib/legal";
 
+const title = "Politique de confidentialité";
+const description =
+  "Politique de confidentialité et protection des données personnelles — Honoris Cosa.";
+
 export const metadata: Metadata = {
-  title: "Politique de confidentialité",
-  description:
-    "Politique de confidentialité et protection des données personnelles — Honoris Cosa.",
+  title,
+  description,
   alternates: { canonical: LEGAL_PAGES.confidentialite },
   robots: { index: true, follow: true },
+  openGraph: {
+    title: `${title} | Honoris Cosa`,
+    description,
+    url: `${SITE_URL}${LEGAL_PAGES.confidentialite}`,
+  },
+  twitter: {
+    title: `${title} | Honoris Cosa`,
+    description,
+  },
 };
 
 const UPDATED_AT = "2 juin 2026";

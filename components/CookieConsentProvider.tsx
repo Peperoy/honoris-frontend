@@ -47,9 +47,12 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = readStoredConsent();
+    // Le localStorage n'existe pas au rendu serveur : on le lit après l'hydratation.
+    /* eslint-disable react-hooks/set-state-in-effect */
     setConsent(stored);
     setBannerOpen(!hasConsentDecision(stored));
     setHydrated(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
 
     function onChange(event: Event) {
       const detail = (event as CustomEvent<CookieConsentState>).detail ?? null;

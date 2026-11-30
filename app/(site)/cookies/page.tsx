@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
 import LegalPageLayout from "@/components/LegalPageLayout";
-import { COMPANY, DATA_RETENTION, LEGAL_PAGES } from "@/lib/legal";
+import { COMPANY, DATA_RETENTION, LEGAL_PAGES, SITE_URL } from "@/lib/legal";
+
+const title = "Politique cookies";
+const description =
+  "Politique cookies et gestion des traceurs — Honoris Cosa.";
 
 export const metadata: Metadata = {
-  title: "Politique cookies",
-  description: "Politique cookies et gestion des traceurs — Honoris Cosa.",
+  title,
+  description,
   alternates: { canonical: LEGAL_PAGES.cookies },
   robots: { index: true, follow: true },
+  openGraph: {
+    title: `${title} | Honoris Cosa`,
+    description,
+    url: `${SITE_URL}${LEGAL_PAGES.cookies}`,
+  },
+  twitter: {
+    title: `${title} | Honoris Cosa`,
+    description,
+  },
 };
 
 const UPDATED_AT = "2 juin 2026";
@@ -16,7 +29,7 @@ export default function CookiesPage() {
     <LegalPageLayout
       chapter="Cookies et traceurs"
       title="Politique cookies"
-      intro="Lors de votre navigation sur honoriscosa.store, des cookies et traceurs peuvent être déposés sur votre terminal, sous réserve de votre consentement lorsque la réglementation l'exige."
+      intro="Lors de votre navigation sur www.honoriscosa.com, des cookies et traceurs peuvent être déposés sur votre terminal, sous réserve de votre consentement lorsque la réglementation l'exige."
       updatedAt={UPDATED_AT}
       sections={[
         {

@@ -7,12 +7,24 @@ import {
   SITE_URL,
 } from "@/lib/legal";
 
+const title = "Mentions légales";
+const description =
+  "Mentions légales du site Honoris Cosa — éditeur, hébergeur et informations juridiques.";
+
 export const metadata: Metadata = {
-  title: "Mentions légales",
-  description:
-    "Mentions légales du site Honoris Cosa — éditeur, hébergeur et informations juridiques.",
+  title,
+  description,
   alternates: { canonical: LEGAL_PAGES.mentionsLegales },
   robots: { index: true, follow: true },
+  openGraph: {
+    title: `${title} | Honoris Cosa`,
+    description,
+    url: `${SITE_URL}${LEGAL_PAGES.mentionsLegales}`,
+  },
+  twitter: {
+    title: `${title} | Honoris Cosa`,
+    description,
+  },
 };
 
 const UPDATED_AT = "2 juin 2026";
@@ -22,7 +34,7 @@ export default function MentionsLegalesPage() {
     <LegalPageLayout
       chapter="Informations légales"
       title="Mentions légales"
-      intro="Conformément aux dispositions des articles 6-III et 19 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), les présentes mentions légales s'appliquent au site honoriscosa.store."
+      intro="Conformément aux dispositions des articles 6-III et 19 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), les présentes mentions légales s'appliquent au site www.honoriscosa.com."
       updatedAt={UPDATED_AT}
       sections={[
         {

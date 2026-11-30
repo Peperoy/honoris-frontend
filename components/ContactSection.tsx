@@ -133,7 +133,7 @@ export default function ContactSection() {
           </div>
 
           <p className="max-w-md text-base font-light leading-relaxed text-lin/65 md:col-span-5 md:text-lg">
-            Une question ? Un conseil ? Une demande particulière ? N'hésitez pas à nous rendre visite ou à nous contacter, l'équipe Honoris est à votre disposition.
+            Une question ? Un conseil ? Une demande particulière ? N&apos;hésitez pas à nous rendre visite ou à nous contacter, l&apos;équipe Honoris est à votre disposition.
           </p>
         </div>
 

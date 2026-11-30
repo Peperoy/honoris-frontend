@@ -1,7 +1,7 @@
 /** Données légales — source INSEE / Sirene (API recherche-entreprises.api.gouv.fr). */
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://honoriscosa.store";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.honoriscosa.com";
 
 export const LEGAL_PAGES = {
   mentionsLegales: "/mentions-legales",

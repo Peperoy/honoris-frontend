@@ -19,11 +19,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 function GallerySlot({
   src,
   slot,
-  priority,
 }: {
   src: string | undefined;
   slot: 1 | 2;
-  priority?: boolean;
 }) {
   return (
     <div
@@ -40,7 +38,6 @@ function GallerySlot({
             quality={90}
             className={modalStyles.aestheticImg}
             sizes="(min-width: 768px) 18vw, 42vw"
-            priority={priority}
           />
         </div>
       ) : (
@@ -99,7 +96,7 @@ function BrandModalContent({
 
           <div className={modalStyles.galleryCol}>
             <div className={modalStyles.galleryGrid}>
-              <GallerySlot src={imgA} slot={1} priority />
+              <GallerySlot src={imgA} slot={1} />
               <GallerySlot src={imgB} slot={2} />
               <div className={modalStyles.featuredSlot}>
                 <Image
@@ -109,7 +106,6 @@ function BrandModalContent({
                   quality={90}
                   className={modalStyles.featuredImg}
                   sizes="(min-width: 768px) 28vw, 88vw"
-                  priority
                 />
               </div>
             </div>
@@ -308,7 +304,7 @@ export default function MarquesSection() {
               </h2>
             </div>
             <p className="max-w-md text-base font-light leading-relaxed text-secondary md:col-span-5 md:text-lg">
-              Cliquez sur une marque pour décourvrir son univers.
+              Cliquez sur une marque pour découvrir son univers.
             </p>
           </div>
         </div>

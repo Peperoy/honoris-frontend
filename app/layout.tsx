@@ -22,8 +22,9 @@ const jost = Jost({
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
+const title = "Honoris Cosa | Boutique de prêt-à-porter à Valenciennes";
 const description =
-  "Honoris Cosa, boutique multimarques à Valenciennes. Vêtements, accessoires et marques de qualité, choisis avec attention, au 44 avenue d'Amsterdam.";
+  "Honoris Cosa, boutique de prêt-à-porter à Valenciennes, 44 avenue d'Amsterdam. Vanessa Bruno, Jérôme Dreyfuss, Philippe Model, Roberto Collina et Forte Forte.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -34,7 +35,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "HONORISCOSA. | Boutique de Luxe Valenciennes",
+    default: title,
     template: "%s | HONORISCOSA.",
   },
   description,
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     ? { verification: { google: googleSiteVerification } }
     : {}),
   openGraph: {
-    title: "HONORISCOSA. | Boutique de Luxe Valenciennes",
+    title,
     description,
     url: SITE_URL,
     siteName: "Honoris Cosa",
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HONORISCOSA. | Boutique de Luxe Valenciennes",
+    title,
     description,
     images: ["/about.jpg"],
   },

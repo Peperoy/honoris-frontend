@@ -1,12 +1,61 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useCookieConsent } from "@/components/CookieConsentProvider";
 import { LEGAL_PAGES } from "@/lib/legal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+function PreferenceForm({
+  initialAnalytics,
+  onSave,
+  onClose,
+}: {
+  initialAnalytics: boolean;
+  onSave: (analytics: boolean) => void;
+  onClose: () => void;
+}) {
+  const [analytics, setAnalytics] = useState(initialAnalytics);
+
+  return (
+    <div className="mt-6 space-y-4 border-t border-encre/10 pt-6">
+      <label className="flex cursor-pointer items-start justify-between gap-4">
+        <span>
+          <span className="block text-sm font-medium text-encre">
+            Mesure d&apos;audience
+          </span>
+          <span className="mt-1 block text-xs font-light text-secondary">
+            Google Analytics — statistiques de visite anonymisées.
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={analytics}
+          onChange={(e) => setAnalytics(e.target.checked)}
+          className="mt-1 size-4 shrink-0 accent-or"
+        />
+      </label>
+      <div className="flex flex-wrap gap-3 pt-2">
+        <button
+          type="button"
+          onClick={() => onSave(analytics)}
+          className="rounded-full bg-encre px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.28em] text-lin transition-colors hover:bg-or hover:text-encre"
+        >
+          Enregistrer
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="rounded-full border border-encre/20 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.28em] text-encre transition-colors hover:border-or hover:text-or"
+        >
+          Retour
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function CookieBanner() {
   const {
@@ -19,16 +68,6 @@ export default function CookieBanner() {
     closePreferences,
     consent,
   } = useCookieConsent();
-
-  const [analytics, setAnalytics] = useState(false);
-
-  useEffect(() => {
-    if (preferencesOpen && consent) {
-      setAnalytics(consent.analytics);
-    } else if (preferencesOpen) {
-      setAnalytics(false);
-    }
-  }, [consent, preferencesOpen]);
 
   return (
     <AnimatePresence>
@@ -65,40 +104,11 @@ export default function CookieBanner() {
             </p>
 
             {preferencesOpen ? (
-              <div className="mt-6 space-y-4 border-t border-encre/10 pt-6">
-                <label className="flex cursor-pointer items-start justify-between gap-4">
-                  <span>
-                    <span className="block text-sm font-medium text-encre">
-                      Mesure d&apos;audience
-                    </span>
-                    <span className="mt-1 block text-xs font-light text-secondary">
-                      Google Analytics — statistiques de visite anonymisées.
-                    </span>
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={analytics}
-                    onChange={(e) => setAnalytics(e.target.checked)}
-                    className="mt-1 size-4 shrink-0 accent-or"
-                  />
-                </label>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => savePreferences({ analytics })}
-                    className="rounded-full bg-encre px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.28em] text-lin transition-colors hover:bg-or hover:text-encre"
-                  >
-                    Enregistrer
-                  </button>
-                  <button
-                    type="button"
-                    onClick={closePreferences}
-                    className="rounded-full border border-encre/20 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.28em] text-encre transition-colors hover:border-or hover:text-or"
-                  >
-                    Retour
-                  </button>
-                </div>
-              </div>
+              <PreferenceForm
+                initialAnalytics={consent?.analytics ?? false}
+                onSave={(analytics) => savePreferences({ analytics })}
+                onClose={closePreferences}
+              />
             ) : (
               <div className="mt-6 flex flex-wrap gap-3">
                 <button

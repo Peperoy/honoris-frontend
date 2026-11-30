@@ -129,7 +129,6 @@ export default function SiteHeader() {
             fill
             className="object-contain"
             sizes="192px"
-            priority
           />
         </Link>
         <div className="hidden items-center gap-12 lg:flex">

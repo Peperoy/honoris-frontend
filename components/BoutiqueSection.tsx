@@ -53,7 +53,7 @@ export default function BoutiqueSection() {
 
           <Reveal from="up" delay={0.15} className="lg:col-span-5">
             <p className="max-w-md text-base leading-relaxed text-lin/70 md:text-lg">
-              Une sélection élégante et raffinée, choisie avec soin par notre équipe. Un univers de prêt-à-porter, d'accessoires et de lifestyle.
+              Une sélection élégante et raffinée, choisie avec soin par notre équipe. Un univers de prêt-à-porter, d&apos;accessoires et de lifestyle.
             </p>
             <a
               href="#contact"
@@ -87,7 +87,7 @@ export default function BoutiqueSection() {
               />
               <div className="absolute inset-x-0 bottom-0 z-[1] p-6 md:p-10">
                 <h3 className="font-[family-name:var(--font-headline)] text-3xl italic text-lin md:text-5xl">
-                  L'univers prêt-à-porter
+                  L&apos;univers prêt-à-porter
                 </h3>
               </div>
               <div className="absolute left-6 top-6 flex items-center gap-2 text-[10px] uppercase tracking-[0.4em] text-lin/60 md:left-10 md:top-10">

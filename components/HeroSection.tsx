@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -80,14 +81,24 @@ export default function HeroSection() {
         transition={{ duration: 1.2, ease: EASE }}
         style={enableParallax ? { scale: bgScale } : undefined}
       >
+        <Image
+          src="/hero-poster.webp"
+          alt=""
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className="object-cover"
+        />
         <video
           ref={videoRef}
-          className="h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
+          poster="/hero-poster.webp"
         >
           <source src="/hero.MP4" type="video/mp4" />
         </video>
