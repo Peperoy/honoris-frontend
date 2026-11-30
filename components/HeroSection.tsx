@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -14,37 +14,71 @@ export default function HeroSection() {
   });
 
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const [enableParallax, setEnableParallax] = useState(false);
 
-  // Safari : React n'applique pas toujours `muted` sur le DOM, ce qui bloque
-  // l'autoplay. On force la propriété puis on relance la lecture.
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setEnableParallax(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  // Safari exige muted côté DOM pour l'autoplay. En économie d'énergie,
+  // iOS et macOS refusent quand même le lancement tout seul : le premier
+  // tap ou clic compte comme un geste et débloque play().
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
+    video.defaultMuted = true;
     video.muted = true;
-    const play = () => video.play().catch(() => undefined);
+    video.playsInline = true;
+
+    const play = () => {
+      video.muted = true;
+      return video.play().then(
+        () => true,
+        () => false,
+      );
+    };
+
+    const unlock = () => {
+      play().then((started) => {
+        if (!started) return;
+        window.removeEventListener("pointerdown", unlock, true);
+        window.removeEventListener("keydown", unlock);
+      });
+    };
+
+    window.addEventListener("pointerdown", unlock, true);
+    window.addEventListener("keydown", unlock);
 
     if (video.readyState >= 2) play();
     else video.addEventListener("loadeddata", play, { once: true });
 
-    return () => video.removeEventListener("loadeddata", play);
+    return () => {
+      video.removeEventListener("loadeddata", play);
+      window.removeEventListener("pointerdown", unlock, true);
+      window.removeEventListener("keydown", unlock);
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-dvh overflow-hidden bg-encre"
+      className="relative min-h-svh overflow-hidden bg-encre"
       aria-label="Accueil"
     >
       <h1 className="sr-only">
         Honoris Cosa, boutique de luxe à Valenciennes
       </h1>
       <motion.div
-        className="absolute inset-0 z-0 will-change-transform"
+        className={`absolute inset-0 z-0${enableParallax ? " will-change-transform" : ""}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: EASE }}
-        style={{ scale: bgScale }}
+        style={enableParallax ? { scale: bgScale } : undefined}
       >
         <video
           ref={videoRef}

@@ -276,6 +276,7 @@ export default function MarquesSection() {
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchmove", onTouchMove);
+      html.style.scrollBehavior = "auto";
       html.style.overflow = previous.htmlOverflow;
       body.style.overflow = previous.bodyOverflow;
       body.style.position = previous.bodyPosition;
@@ -285,6 +286,7 @@ export default function MarquesSection() {
       body.style.width = previous.bodyWidth;
       body.style.paddingRight = previous.bodyPaddingRight;
       window.scrollTo(0, scrollY);
+      html.style.scrollBehavior = "";
     };
   }, [open]);
 

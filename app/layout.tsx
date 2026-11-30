@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Jost } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
 import { SITE_URL } from "@/lib/legal";
@@ -24,6 +24,12 @@ const googleSiteVerification =
 
 const description =
   "Honoris Cosa, boutique multimarques à Valenciennes. Vêtements, accessoires et marques de qualité, choisis avec attention, au 44 avenue d'Amsterdam.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

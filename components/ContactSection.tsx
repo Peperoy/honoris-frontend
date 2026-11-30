@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FocusEvent, FormEvent, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { LEGAL_PAGES } from "@/lib/legal";
 import {
@@ -62,6 +62,15 @@ export default function ContactSection() {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
 
+  const revealField = (
+    event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const field = event.currentTarget;
+    window.setTimeout(() => {
+      field.scrollIntoView({ block: "center", inline: "nearest" });
+    }, 350);
+  };
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!consentChecked || isSending) return;
@@ -104,7 +113,7 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-label="Contact"
-      className="relative scroll-mt-[var(--header-h)] overflow-hidden bg-encre py-16 text-lin md:py-24 lg:py-28"
+      className="relative scroll-mt-[var(--header-h)] bg-encre py-16 text-lin md:py-24 lg:py-28"
     >
       <div
         aria-hidden
@@ -197,8 +206,10 @@ export default function ContactSection() {
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-or/12 blur-3xl"
-            />
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+            >
+              <div className="absolute -right-16 -top-16 size-48 rounded-full bg-or/12 blur-3xl" />
+            </div>
 
             <h3 className="relative font-[family-name:var(--font-headline)] text-2xl md:text-3xl">
               Une demande particulière&nbsp;?
@@ -217,8 +228,9 @@ export default function ContactSection() {
                   name="fullname"
                   required
                   autoComplete="name"
-                  className="border-0 border-b border-encre/15 bg-transparent py-2 text-encre outline-none transition-colors focus:border-or"
+                  className="border-0 border-b border-encre/15 bg-transparent py-2 text-base text-encre outline-none transition-colors focus:border-or"
                   type="text"
+                  onFocus={revealField}
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -234,7 +246,8 @@ export default function ContactSection() {
                   required
                   type="email"
                   autoComplete="email"
-                  className="border-0 border-b border-encre/15 bg-transparent py-2 text-encre outline-none transition-colors focus:border-or"
+                  className="border-0 border-b border-encre/15 bg-transparent py-2 text-base text-encre outline-none transition-colors focus:border-or"
+                  onFocus={revealField}
                 />
               </div>
             </div>
@@ -249,8 +262,9 @@ export default function ContactSection() {
               <input
                 id="subject"
                 name="subject"
-                className="border-0 border-b border-encre/15 bg-transparent py-2 text-encre outline-none transition-colors focus:border-or"
+                className="border-0 border-b border-encre/15 bg-transparent py-2 text-base text-encre outline-none transition-colors focus:border-or"
                 type="text"
+                onFocus={revealField}
               />
             </div>
 
@@ -266,7 +280,8 @@ export default function ContactSection() {
                 name="message"
                 required
                 rows={4}
-                className="resize-none border-0 border-b border-encre/15 bg-transparent py-2 text-encre outline-none transition-colors focus:border-or"
+                className="resize-none border-0 border-b border-encre/15 bg-transparent py-2 text-base text-encre outline-none transition-colors focus:border-or"
+                onFocus={revealField}
               />
             </div>
 

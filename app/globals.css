@@ -49,19 +49,21 @@
   }
 
   html {
-    position: relative;
-    height: 100%;
+    max-width: 100%;
     scroll-behavior: smooth;
   }
 
-  html,
-  body {
-    max-width: 100%;
-    overflow-x: clip;
+  /* Sur téléphone, le smooth fight avec le doigt et anime aussi le retour après une modale. */
+  @media (hover: none) and (pointer: coarse) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    min-height: 100%;
+    max-width: 100%;
+    min-height: 100svh;
+    overflow-x: clip;
     display: flex;
     flex-direction: column;
     color: var(--color-encre);
